@@ -1,2 +1,3 @@
-# career-helper-job-analyzer-resume-storage-cover-letter-generator-and-persistent
-Exported from Caffeine project: Career helper: job analyzer, resume storage, cover letter generator, and persistent Q&amp;A chatbot
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

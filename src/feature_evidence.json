@@ -1,0 +1,47 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-root-cause-of-the-profile-never-loading-by-ensuring-authenticated-users-can-successfully-create-a-backend-actor-instance-and-fetch-getcalleruserprofile-without-getting-stuck-in-an-infinite-loading-state",
+      "featureTitle": "Fix the root cause of the profile never loading by ensuring authenticated users can successfully create a backend actor instance and fetch `getCallerUserProfile()` without getting stuck in an infinite loading state.",
+      "files": [
+        "frontend/src/hooks/useCurrentUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-frontend-actor-lifecycle-useactor-and-profile-fetch-flow-usegetcalleruserprofile-authgate-to-properly-handle-actor-query-errors-and-to-avoid-gating-the-entire-app-behind-a-loading-screen-when-the-actor-or-profile-query-cannot-complete",
+      "featureTitle": "Update the frontend actor lifecycle (`useActor`) and profile fetch flow (`useGetCallerUserProfile` + `AuthGate`) to properly handle actor/query errors and to avoid gating the entire app behind a loading screen when the actor or profile query cannot complete.",
+      "files": [
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

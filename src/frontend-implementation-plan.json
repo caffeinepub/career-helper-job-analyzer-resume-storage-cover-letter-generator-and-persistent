@@ -1,0 +1,56 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix actor/profile loading infinite spinner with robust error + retry UX",
+  "requirements": [
+    {
+      "id": "REQ-20",
+      "summary": "Prevent infinite profile loading by making actor initialization deterministic for normal authenticated users (no required URL token) and surfacing actor init failures to the UI.",
+      "acceptanceCriteria": [
+        "After logging in with Internet Identity, the app does not remain stuck on the AuthGate \"Loading profile...\" screen indefinitely.",
+        "If actor creation fails (e.g., `_initializeAccessControlWithSecret` traps or rejects), the UI does not spin forever; it transitions to a visible error state with a retry action.",
+        "`useGetCallerUserProfile()` is able to execute and resolve (returning either a `UserProfile` or `null`) for a normal authenticated user without requiring any special URL parameters.",
+        "There is a clear, deterministic path for an authenticated user to obtain the backend permissions required by profile endpoints (e.g., `#user`) without needing a `caffeineAdminToken` URL parameter in normal usage."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Update actor lifecycle to (1) stop unconditionally calling `_initializeAccessControlWithSecret` with an empty `caffeineAdminToken`, (2) only attempt secret-based initialization when a non-empty secret is present, and (3) expose actor query error state and a retry/refetch function so the UI can deterministically recover instead of returning `actor: null` silently."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "modify",
+          "description": "Plumb actor initialization error state into `useGetCallerUserProfile()` (e.g., return `actorError`/`actorStatus` and a combined retry function) so callers can distinguish \"still loading\" from \"failed to initialize\" and avoid indefinite loading when actor creation never completes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Add UI error handling and retry flow in AuthGate for actor/profile query failures so the app is not gated behind a spinner when requests cannot complete.",
+      "acceptanceCriteria": [
+        "If the actor query errors, `useActor()` exposes an error state that can be consumed by the UI (rather than returning `actor: null` in a way that causes `AuthGate` to wait forever).",
+        "`AuthGate` renders a user-facing error message in English when the profile cannot be loaded due to actor/profile query errors (instead of only showing a spinner).",
+        "The error UI provides a retry button that triggers a refetch/retry of actor creation and then the profile query.",
+        "If `getCallerUserProfile()` is unauthorized/traps, the UI shows an actionable error message rather than an infinite loading state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "modify",
+          "description": "Consume the enhanced `useGetCallerUserProfile()`/actor error state and render a deterministic error screen (English text) when actor initialization or `getCallerUserProfile()` fails, including a Retry button wired to the hook-provided retry sequence; ensure loading UI is shown only when a request is actually in-flight (not when stuck due to disabled queries)."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "modify",
+          "description": "Ensure first-time profile creation uses the full `UserProfile` shape required by the typed backend interface (e.g., include `hasCreatedProfile`) and surface save errors in English rather than failing silently; keep the modal flow compatible with the updated AuthGate fetch/error states."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "modify",
+          "description": "Add explicit handling for rejected/trapped `getCallerUserProfile()` calls so the hook exposes an error that AuthGate can render (rather than leaving `isFetched` false forever)."
+        }
+      ]
+    }
+  ]
+}

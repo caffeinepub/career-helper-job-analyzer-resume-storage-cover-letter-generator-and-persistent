@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Build a comprehensive career helper that onboards new users by prompting resume upload first, analyzes job postings with a match score, generates tailored cover letters from resume experience, suggests resume improvements, supports file/resume uploads with retained resume data (including original-file download), enables PDF exports (cover letter in Times New Roman), and includes a separate persistent Q&A chatbot.",
+  "architectural_notes": [
+    "Support persistent storage for user resume/profile data and chatbot memory across sessions.",
+    "Add PDF generation/export capability for cover letters with controlled typography (Times New Roman) and professional formatting.",
+    "Ensure original uploaded resume file bytes are retained and downloadable to preserve exact uploaded formatting.",
+    "Onboarding resume prompt should be shown only for new/resume-incomplete users; once a resume is uploaded, do not keep prompting on the home page and allow full app flow."
+  ],
+  "known_issues": [
+    "Job analyzer/match score and cover letter generation are not referencing the user’s stored resume/profile data on the frontend, resulting in generic outputs.",
+    "Profile fails to load (user cannot access stored resume/profile data in the UI)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-an-authenticated-multi-page-app-that-lets-a-user-a-manage-a-stored-resume-profile-b-analyze-job-postings-they-plan-to-apply-to-c-generate-a-tailored-cover-letter-d-receive-resume-change-suggestions-and-e-use-a-separate-persistent-career-q-a-chatbot",
+      "title": "Create an authenticated multi-page app that lets a user (a) manage a stored resume/profile, (b) analyze job postings they plan to apply to, (c) generate a tailored cover letter, (d) receive resume-change suggestions, and (e) use a separate persistent career Q&A chatbot.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-resume-profile-capture-and-retention-allow-the-user-to-upload-a-resume-file-pdf-or-docx-and-or-paste-resume-text-store-the-original-file-bytes-when-uploaded-extracted-plain-text-and-a-structured-profile-name-contact-info-summary-skills-work-history-education-that-the-user-can-edit-and-save",
+      "title": "Implement resume/profile capture and retention: allow the user to upload a resume file (PDF or DOCX) and/or paste resume text; store the original file bytes (when uploaded), extracted plain text, and a structured profile (name, contact info, summary, skills, work history, education) that the user can edit and save.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-general-file-upload-area-in-addition-to-the-resume-upload-for-job-related-documents-e-g-job-descriptions-notes-files-must-be-stored-per-user-and-be-downloadable-from-the-ui",
+      "title": "Add a general file upload area (in addition to the resume upload) for job-related documents (e.g., job descriptions, notes). Files must be stored per user and be downloadable from the UI.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-job-posting-analyzer-allow-the-user-to-input-a-job-posting-via-pasted-text-and-or-uploaded-file-save-it-as-a-job-entry-and-compute-an-analysis-that-extracts-key-skills-keywords-responsibilities-and-an-estimated-seniority-role-type-from-the-text",
+      "title": "Implement a job posting analyzer: allow the user to input a job posting via pasted text and/or uploaded file, save it as a job entry, and compute an analysis that extracts key skills/keywords, responsibilities, and an estimated seniority/role type from the text.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-resume-alignment-tips-for-a-selected-job-entry-and-the-stored-resume-profile-produce-a-gap-analysis-that-highlights-missing-weak-keywords-suggests-which-resume-sections-to-update-and-provides-concrete-bullet-point-rewrite-suggestions-based-on-the-user-s-existing-experience-text-deterministic-template-based-generation-no-external-ai",
+      "title": "Generate resume alignment tips: for a selected job entry and the stored resume/profile, produce a gap analysis that highlights missing/weak keywords, suggests which resume sections to update, and provides concrete bullet-point rewrite suggestions based on the user’s existing experience text (deterministic/template-based generation; no external AI).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-tailored-cover-letter-for-a-selected-job-entry-and-the-stored-resume-profile-generate-an-editable-cover-letter-draft-using-structured-templates-e-g-intro-body-closing-that-incorporate-job-keywords-company-title-and-the-user-s-profile-highlights-save-generated-drafts-per-job",
+      "title": "Generate a tailored cover letter: for a selected job entry and the stored resume/profile, generate an editable cover letter draft using structured templates (e.g., intro, body, closing) that incorporate job keywords, company/title, and the user’s profile highlights; save generated drafts per job.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-separate-persistent-chatbot-area-allow-the-user-to-create-multiple-chat-sessions-send-messages-and-receive-deterministic-career-helper-responses-based-on-built-in-guidance-the-user-s-saved-resume-profile-and-saved-job-entries-persist-chat-history-per-session",
+      "title": "Create a separate persistent chatbot area: allow the user to create multiple chat sessions, send messages, and receive deterministic career-helper responses based on built-in guidance + the user’s saved resume/profile and saved job entries; persist chat history per session.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-implement-a-coherent-visual-theme-for-the-app-colors-typography-layout-and-apply-it-consistently-across-all-pages-and-components-do-not-use-a-blue-purple-primary-palette",
+      "title": "Design and implement a coherent visual theme for the app (colors, typography, layout) and apply it consistently across all pages and components (do not use a blue/purple primary palette).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-images-as-app-assets-and-render-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-through-the-backend",
+      "title": "Add generated static images as app assets and render them in the UI from frontend/public/assets/generated (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-authenticated-onboarding-flow-so-that-a-brand-new-user-is-prompted-to-upload-their-resume-before-they-can-analyze-job-postings-or-generate-a-match-score-cover-letter-treat-a-user-as-resume-incomplete-when-their-stored-profile-has-neither-an-uploaded-resumefile-nor-meaningful-resumetext-and-in-that-state-show-a-blocking-prompt-that-routes-them-to-the-resume-page-and-clearly-explains-they-must-upload-a-resume-first",
+      "title": "Update the authenticated onboarding flow so that a brand-new user is prompted to upload their resume before they can analyze job postings or generate a match score / cover letter. Treat a user as \"resume incomplete\" when their stored Profile has neither an uploaded resumeFile nor meaningful resumeText, and in that state show a blocking prompt that routes them to the Resume page and clearly explains they must upload a resume first.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-numeric-resume-to-job-match-score-that-is-shown-after-job-analysis-compute-a-deterministic-percentage-score-based-on-overlap-between-the-selected-job-s-extracted-keywords-skills-from-job-analysis-and-the-user-s-stored-profile-data-at-minimum-profile-skills-may-also-include-resumetext-workhistory-text-matches-display-the-score-prominently-in-the-job-analysis-ui-for-the-selected-job",
+      "title": "Add a numeric resume-to-job match score that is shown after job analysis. Compute a deterministic percentage score based on overlap between the selected job’s extracted keywords/skills (from job.analysis) and the user’s stored profile data (at minimum profile.skills; may also include resumeText/workHistory text matches). Display the score prominently in the Job Analysis UI for the selected job.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-a-job-posting-has-been-analyzed-selected-automatically-prompt-the-user-to-optimize-their-resume-for-that-job-by-presenting-a-clear-call-to-action-cta-in-the-job-analyzer-flow-that-takes-the-user-to-the-resume-optimization-content-for-the-selected-job-the-existing-alignment-tips",
+      "title": "After a job posting has been analyzed/selected, automatically prompt the user to optimize their resume for that job by presenting a clear call-to-action (CTA) in the Job Analyzer flow that takes the user to the resume optimization content for the selected job (the existing alignment tips).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-download-pdf-action-for-generated-cover-letters-that-exports-the-current-cover-letter-into-a-pdf-formatted-in-times-new-roman-following-standard-professional-cover-letter-structure-header-contact-info-if-available-date-recipient-greeting-body-paragraphs-closing-signature-with-clean-margins-and-left-aligned-text",
+      "title": "Add a \"Download PDF\" action for generated cover letters that exports the current cover letter into a PDF formatted in Times New Roman, following standard professional cover letter structure (header/contact info if available, date, recipient/greeting, body paragraphs, closing/signature), with clean margins and left-aligned text.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-user-can-download-the-resume-file-exactly-as-it-was-uploaded-bytes-correct-file-type-extension-store-and-persist-the-original-resume-filename-and-mime-type-alongside-the-stored-resumefile-in-the-backend-profile-and-update-the-frontend-download-behavior-to-use-that-metadata-so-pdf-stays-pdf-and-docx-stays-docx-with-the-original-name",
+      "title": "Ensure the user can download the resume file exactly as it was uploaded (bytes + correct file type/extension). Store and persist the original resume filename and MIME type alongside the stored resumeFile in the backend Profile, and update the frontend download behavior to use that metadata so PDF stays PDF and DOCX stays DOCX with the original name.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-dashboard-home-page-at-route-to-show-the-user-facing-message-exactly-before-we-get-started-let-s-upload-your-resume-only-the-first-time-a-given-authenticated-user-visits-the-home-page-while-their-resume-is-incomplete-and-provide-a-clear-cta-that-routes-to-resume",
+      "title": "Update the Dashboard (home page at route \"/\") to show the user-facing message exactly \"Before we get started, let's upload your resume.\" only the first time a given authenticated user visits the home page while their resume is incomplete, and provide a clear CTA that routes to \"/resume\".",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-a-per-user-one-time-state-so-that-after-the-user-completes-their-resume-by-uploading-a-resume-file-or-providing-non-empty-resume-text-the-dashboard-will-never-show-the-one-time-resume-prompt-again-for-that-user-across-reloads-and-future-sessions",
+      "title": "Persist a per-user, one-time state so that after the user completes their resume (by uploading a resume file or providing non-empty resume text), the Dashboard will never show the one-time resume prompt again for that user across reloads and future sessions.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-resume-required-gating-so-that-job-analyzer-and-cover-letter-pages-behave-exactly-as-intended-when-the-user-s-profile-is-resume-incomplete-no-uploaded-resume-file-and-no-non-empty-resume-text-the-pages-must-be-blocked-and-show-the-existing-resumerequiredprompt-with-a-working-cta-that-routes-to-resume-when-the-resume-becomes-complete-the-user-must-be-able-to-proceed-without-needing-a-full-page-reload",
+      "title": "Fix the resume-required gating so that Job Analyzer and Cover Letter pages behave exactly as intended: when the user’s profile is resume-incomplete (no uploaded resume file and no non-empty resume text), the pages must be blocked and show the existing ResumeRequiredPrompt with a working CTA that routes to \"/resume\"; when the resume becomes complete, the user must be able to proceed without needing a full page reload.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-issue-where-the-job-analyzer-match-score-and-the-cover-letter-generator-produce-generic-outputs-by-ensuring-they-always-reference-the-currently-authenticated-user-s-stored-profile-data-skills-resumetext-work-history-etc-whenever-available-and-gracefully-handle-the-profile-loading-state-to-avoid-computing-generating-with-null-empty-profile-data",
+      "title": "Fix the issue where the Job Analyzer match score and the Cover Letter generator produce generic outputs by ensuring they always reference the currently authenticated user’s stored Profile data (skills, resumeText, work history, etc.) whenever available, and gracefully handle the profile-loading state to avoid computing/generating with null/empty profile data.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-per-user-one-time-dashboard-resume-prompt-behavior-so-it-reliably-shows-the-exact-message-before-we-get-started-let-s-upload-your-resume-only-the-first-time-an-authenticated-user-visits-while-their-resume-is-incomplete-and-it-never-reappears-for-that-same-user-after-the-resume-becomes-complete-including-across-reloads-and-future-sessions",
+      "title": "Fix the per-user one-time Dashboard resume prompt behavior so it reliably shows the exact message \"Before we get started, let's upload your resume.\" only the first time an authenticated user visits \"/\" while their resume is incomplete, and it never reappears for that same user after the resume becomes complete (including across reloads and future sessions).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-root-cause-of-the-profile-never-loading-by-ensuring-authenticated-users-can-successfully-create-a-backend-actor-instance-and-fetch-getcalleruserprofile-without-getting-stuck-in-an-infinite-loading-state",
+      "title": "Fix the root cause of the profile never loading by ensuring authenticated users can successfully create a backend actor instance and fetch `getCallerUserProfile()` without getting stuck in an infinite loading state.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-actor-lifecycle-useactor-and-profile-fetch-flow-usegetcalleruserprofile-authgate-to-properly-handle-actor-query-errors-and-to-avoid-gating-the-entire-app-behind-a-loading-screen-when-the-actor-or-profile-query-cannot-complete",
+      "title": "Update the frontend actor lifecycle (`useActor`) and profile fetch flow (`useGetCallerUserProfile` + `AuthGate`) to properly handle actor/query errors and to avoid gating the entire app behind a loading screen when the actor or profile query cannot complete.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Job posting analyzer for roles the user plans to apply to",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Automated tailored cover letter generation based on job analysis and user resume/profile",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Resume optimization suggestions to better match a target job (tips and recommended changes)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "File upload support including resume upload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Persist and retain user resume information for reuse across sessions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Separate chatbot for career Q&A with retained conversation/memory",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "New-user onboarding flow that prompts resume upload before job analysis and match scoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Compute and display a numeric job-to-resume match score after job posting analysis",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Export generated cover letters as a PDF in Times New Roman with standard professional cover letter structure",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "After job analysis, automatically prompt the user to run resume optimization for that specific job",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Allow downloading the resume PDF exactly as originally uploaded (serve original stored file bytes)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Adjust backend authorization behavior so that a newly authenticated user can access and create their own minimal account profile (UserProfile) and resume profile (Profile) without being blocked by missing permissions during first-time use.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Career helper: job analyzer, resume storage, cover letter generator, and persistent Q&A chatbot",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

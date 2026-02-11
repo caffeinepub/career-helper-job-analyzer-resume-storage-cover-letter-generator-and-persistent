@@ -1,0 +1,66 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T19:29:33.926Z",
+  "summary": "The diff adds frontend error UI in AuthGate, adds a ProfileSetupModal and react-query hooks for fetching/saving the caller UserProfile, and introduces a backend migration plus a new `hasCreatedProfile` field on `UserProfile`. However, key parts of the requested actor lifecycle error handling and backend authorization behavior cannot be confirmed from the provided diff (backend is truncated; `useActor` is not shown/changed), and the retry flow does not clearly retry actor creation as required.",
+  "missing_requirements": [
+    {
+      "id": "REQ-21",
+      "requirement": "Update the frontend actor lifecycle (`useActor`) to expose an error state consumable by the UI (instead of returning `actor: null` and causing AuthGate to wait forever), and allow retry to trigger actor recreation.",
+      "reason": "No changes to `frontend/src/hooks/useActor` are shown, and `useGetCallerUserProfile()` only consumes `{ actor, isFetching: actorFetching }` with no actor error state. The retry action (`retryAll`) only refetches the profile query and does not indicate any mechanism to re-attempt actor initialization/creation.",
+      "evidence": [
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/components/AuthGate.tsx",
+        "frontend-file-summaries.txt (mentions useCurrentUserProfile working within constraints of auto-generated useActor; no mention of useActor updates)"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "requirement": "The error UI provides a retry button that triggers a refetch/retry of actor creation and then the profile query.",
+      "reason": "`AuthGate`'s Retry button calls `retryAll`, which in `useGetCallerUserProfile` only calls `query.refetch()`. There is no evidence that actor creation is retried/reinitialized as part of this action.",
+      "evidence": [
+        "frontend/src/components/AuthGate.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "requirement": "Adjust backend authorization so a newly authenticated principal can call `getCallerUserProfile()` and receive `null` (not a trap), can call `saveCallerUserProfile()` without admin bootstrap, and can use profile-related endpoints during onboarding.",
+      "reason": "Although `backend/main.mo` is modified and mentions 'Allow any authenticated user' in a truncated comment, the diff is cut off before showing the actual implementations/authorization logic for `getCallerUserProfile`, `saveCallerUserProfile`, or profile endpoints. The required authorization behavior cannot be verified from the provided excerpt.",
+      "evidence": [
+        "backend/main.mo (truncated; required functions/authorization logic not shown)"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "Ensure a clear, deterministic path for authenticated users to obtain backend permissions required by profile endpoints without needing a `caffeineAdminToken` URL parameter in normal usage.",
+      "reason": "The diff does not show removal/avoidance of any `caffeineAdminToken` parameter flow or the specific access-control initialization/permission-grant path. Backend changes related to access control are not visible due to truncation, and no frontend handling of such a token is shown here.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/components/AuthGate.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced a new `hasCreatedProfile : Bool` field on `UserProfile` and added a migration to backfill it.",
+      "reason": "The BuildRequest focuses on fixing profile loading failures, actor initialization/access control, and UI error handling. It does not request adding new fields to the `UserProfile` data model or implementing a migration to populate such a field.",
+      "evidence": [
+        "backend/main.mo (defines `public type UserProfile = { name : Text; hasCreatedProfile : Bool; }`)",
+        "backend/migration.mo",
+        "frontend/src/components/ProfileSetupModal.tsx (saves `hasCreatedProfile: true`)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/AuthGate.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useCurrentUserProfile.ts",
+    "project_state.json"
+  ]
+}

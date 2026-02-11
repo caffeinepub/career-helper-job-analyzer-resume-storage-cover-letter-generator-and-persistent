@@ -1,0 +1,88 @@
+{
+  "kind": "build_request",
+  "title": "Fix profile loading failure (actor initialization, access control, and UI error handling)",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-20",
+      "text": "Fix the root cause of the profile never loading by ensuring authenticated users can successfully create a backend actor instance and fetch `getCallerUserProfile()` without getting stuck in an infinite loading state.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the profile wont even load"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After logging in with Internet Identity, the app does not remain stuck on the AuthGate \"Loading profile...\" screen indefinitely.",
+        "If actor creation fails (e.g., `_initializeAccessControlWithSecret` traps or rejects), the UI does not spin forever; it transitions to a visible error state with a retry action.",
+        "`useGetCallerUserProfile()` is able to execute and resolve (returning either a `UserProfile` or `null`) for a normal authenticated user without requiring any special URL parameters.",
+        "There is a clear, deterministic path for an authenticated user to obtain the backend permissions required by profile endpoints (e.g., `#user`) without needing a `caffeineAdminToken` URL parameter in normal usage."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Update the frontend actor lifecycle (`useActor`) and profile fetch flow (`useGetCallerUserProfile` + `AuthGate`) to properly handle actor/query errors and to avoid gating the entire app behind a loading screen when the actor or profile query cannot complete.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the profile wont even load"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the actor query errors, `useActor()` exposes an error state that can be consumed by the UI (rather than returning `actor: null` in a way that causes `AuthGate` to wait forever).",
+        "`AuthGate` renders a user-facing error message in English when the profile cannot be loaded due to actor/profile query errors (instead of only showing a spinner).",
+        "The error UI provides a retry button that triggers a refetch/retry of actor creation and then the profile query.",
+        "If `getCallerUserProfile()` is unauthorized/traps, the UI shows an actionable error message rather than an infinite loading state."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Adjust backend authorization behavior so that a newly authenticated user can access and create their own minimal account profile (UserProfile) and resume profile (Profile) without being blocked by missing permissions during first-time use.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the profile wont even load"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A newly authenticated principal can call `getCallerUserProfile()` and receive `null` (not a trap) when they have not created a `UserProfile` yet.",
+        "A newly authenticated principal can call `saveCallerUserProfile()` to create their `UserProfile` without requiring any admin-only bootstrap step.",
+        "Profile-related endpoints used by the UI for the current user (e.g., saving/updating/fetching their own `Profile`) are usable by a normal authenticated user during onboarding.",
+        "Authorization failures (when they occur) are surfaced as clear trap messages and are not triggered for the standard first-time-user flow."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or any other paths listed in frontend.immutablePaths.",
+    "All user-facing text introduced/changed by this build request must be in English."
+  ],
+  "nonGoals": [
+    "Adding new product features beyond fixing profile loading and related authorization/error-handling.",
+    "Integrating third-party authentication providers beyond Internet Identity.",
+    "Adding external databases or non-IC storage layers."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T19:29:33.930Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-20",
+        "summary": "Fix the root cause of the profile never loading by ensuring authenticated users can successfully create a backend actor instance and fetch `getCallerUserProfile()` without getting stuck in an infinite loading state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useActor.ts",
+          "frontend/src/hooks/useCurrentUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useCurrentUserProfile.ts"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Update the frontend actor lifecycle (`useActor`) and profile fetch flow (`useGetCallerUserProfile` + `AuthGate`) to properly handle actor/query errors and to avoid gating the entire app behind a loading screen when the actor or profile query cannot complete.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useCurrentUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AuthGate.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useCurrentUserProfile.ts"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Adjust backend authorization behavior so that a newly authenticated user can access and create their own minimal account profile (UserProfile) and resume profile (Profile) without being blocked by missing permissions during first-time use.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AuthGate.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useCurrentUserProfile.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
